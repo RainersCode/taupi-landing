@@ -2,8 +2,8 @@
 layout: "~/layouts/Legal.astro"
 title: "Privātuma politika"
 description: "Kā Taupi vāc, izmanto un aizsargā tavus datus — glabāšana Eiropas Savienībā, šifrēšana, tavas GDPR tiesības un kontakti jautājumiem."
-updated: "2026-10-12"
-version: "2.3"
+updated: "2026-12-01"
+version: "2.4"
 locale: "lv"
 ---
 
@@ -149,7 +149,13 @@ Taupi nav paredzēta bērniem, kas jaunāki par 16 gadiem (ES) vai 13 gadiem (AS
 
 ## 11. Sīkdatnes, izsekošana, analītika
 
-Mēs **nelietojam** nekādus trešo pušu analītikas pakalpojumus, reklāmas tīklus, izsekošanas pikseļus vai starpaplikāciju identifikatorus. Vienīgie lietošanas dati, ko apstrādājam, ir 2. sadaļā aprakstītie pirmās puses notikumi (lietotnes atvēršanas un ekrānu skatījumi), kas paliek mūsu pašu datubāzē un nekad netiek nodoti vai pārdoti. Lietotne neizmanto sīkdatnes. iOS App Tracking Transparency neattiecas, jo mēs neizsekojam tevi citu uzņēmumu lietotnēs vai vietnēs.
+**Lietotnē** mēs **nelietojam** nekādus trešo pušu analītikas pakalpojumus, reklāmas tīklus, izsekošanas pikseļus vai starpaplikāciju identifikatorus. Vienīgie lietošanas dati, ko apstrādājam, ir 2. sadaļā aprakstītie pirmās puses notikumi (lietotnes atvēršanas un ekrānu skatījumi), kas paliek mūsu pašu datubāzē un nekad netiek nodoti vai pārdoti. Lietotne neizmanto sīkdatnes. iOS App Tracking Transparency neattiecas, jo mēs neizsekojam tevi citu uzņēmumu lietotnēs vai vietnēs.
+
+**Vietnē taupi.eu:**
+
+- **Apmeklējumu skaitīšana bez sīkdatnēm** (Vercel Web Analytics) — redzam, cik ir lapu skatījumu, bet neidentificējam nevienu apmeklētāju un neglabājam sīkdatnes.
+- **X reklāmu pikselis — tikai ar tavu piekrišanu.** Ja vietnes apakšā izvēlies "Piekrītu", ielādējam X (bijušā Twitter) konversiju pikseli. Tas ļauj X un mums saprast, vai reklāmas X tīklā atved cilvēkus uz Taupi. Pikselis var iestatīt sīkdatnes un nosūtīt X informāciju par tavu apmeklējumu (piemēram, apmeklēto lapu, pārlūku un IP adresi); šos datus X apstrādā saskaņā ar savu privātuma politiku. Apstrādes pamats — tava piekrišana (GDPR 6. panta 1. punkta a) apakšpunkts). Ja izvēlies "Nepiekrītu" vai neizvēlies neko, pikselis netiek ielādēts.
+- Piekrišanu vari atsaukt jebkurā brīdī — vietnes kājenē "Sīkdatņu iestatījumi". Pēc tam pikselis vairs netiek ielādēts; sīkdatnes, ko X jau iestatījis, vari izdzēst pārlūka iestatījumos.
 
 ## 12. Šīs politikas izmaiņas
 

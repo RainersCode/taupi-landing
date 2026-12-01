@@ -1,0 +1,75 @@
+---
+// Piekrišanas josla X reklāmu pikselim (XPixel.astro). Rāda, kamēr apmeklētājs nav izvēlējies;
+// izvēle glabājas localStorage "taupi_consent_ads" ("granted" | "denied"). Abas pogas vienlīdz
+// redzamas (atteikties jābūt tikpat viegli kā piekrist). Kājenes "Sīkdatņu iestatījumi"
+// ([data-consent-open]) atver joslu vēlreiz — piekrišanu var atsaukt jebkurā brīdī.
+import type { Locale } from "~/i18n/strings";
+import { path } from "~/i18n/routes";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const copy = {
+  lv: {
+    text: "Vai drīkstam ieslēgt X reklāmu sīkdatni? Tā mums parāda, vai reklāmas X tīklā atved cilvēkus uz Taupi. Kamēr nepiekrīti, tā netiek ielādēta.",
+    more: "Vairāk",
+    yes: "Piekrītu",
+    no: "Nepiekrītu",
+  },
+  en: {
+    text: "May we turn on the X ads cookie? It shows us whether our ads on X bring people to Taupi. Until you agree, it isn't loaded.",
+    more: "More",
+    yes: "Accept",
+    no: "Decline",
+  },
+}[locale];
+const privacyHref = `${path("privacy", locale)}#11-${locale === "lv" ? "sīkdatnes-izsekošana-analītika" : "cookies-tracking-analytics"}`;
+---
+<div
+  id="consent-banner"
+  hidden
+  role="dialog"
+  aria-live="polite"
+  aria-label={locale === "lv" ? "Sīkdatņu izvēle" : "Cookie choice"}
+  class="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-xl rounded-2xl border border-frost/10 bg-surface/95 p-4 shadow-2xl backdrop-blur md:bottom-6 md:p-5"
+>
+  <p class="text-[14px] leading-relaxed text-dim">
+    {copy.text}
+    <a href={privacyHref} class="text-ink underline underline-offset-2">{copy.more}</a>
+  </p>
+  <div class="mt-4 flex gap-3">
+    <button type="button" data-consent="denied" class="flex-1 rounded-full border border-frost/15 px-4 py-2.5 text-[14px] font-medium text-ink hover:border-frost/30">
+      {copy.no}
+    </button>
+    <button type="button" data-consent="granted" class="flex-1 rounded-full border border-frost/15 px-4 py-2.5 text-[14px] font-medium text-ink hover:border-frost/30">
+      {copy.yes}
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = "taupi_consent_ads";
+    var el = document.getElementById("consent-banner");
+    if (!el) return;
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    if (stored !== "granted" && stored !== "denied") el.hidden = false;
+
+    el.querySelectorAll("[data-consent]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-consent");
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        el.hidden = true;
+        if (v === "granted" && window.taupiLoadXPixel) window.taupiLoadXPixel();
+      });
+    });
+
+    // Kājenes saite "Sīkdatņu iestatījumi" — atver izvēli vēlreiz.
+    document.querySelectorAll("[data-consent-open]").forEach(function (b) {
+      b.addEventListener("click", function () { el.hidden = false; });
+    });
+  })();
+</script>

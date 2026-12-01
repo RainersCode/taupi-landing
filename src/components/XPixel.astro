@@ -1,0 +1,22 @@
+---
+// X (Twitter) konversiju pikselis rko98 — X reklāmu kampaņu mērīšanai (Rainers 2026-12-01).
+// Ielādējas TIKAI pēc apmeklētāja piekrišanas (ConsentBanner.astro, localStorage
+// "taupi_consent_ads" = "granted"): ES ePrivacy/GDPR prasa piekrišanu pirms reklāmas pikseļa,
+// un privātuma politikas §11 to tā arī apraksta. X bāzes kods pats nav mainīts — tikai ietīts
+// funkcijā, ko izsauc pēc piekrišanas (un vienreiz lapā).
+---
+<script is:inline>
+  window.taupiLoadXPixel = function () {
+    if (window.__taupiXLoaded) return;
+    window.__taupiXLoaded = true;
+    // X conversion tracking base code
+    !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+    },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+    a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+    twq('config','rko98');
+    // End X conversion tracking base code
+  };
+  try {
+    if (localStorage.getItem("taupi_consent_ads") === "granted") window.taupiLoadXPixel();
+  } catch (e) {}
+</script>

@@ -5,6 +5,8 @@ import Footer from "~/components/Footer.astro";
 import Seo from "~/components/Seo.astro";
 import AuthorBox from "~/components/AuthorBox.astro";
 import Analytics from "@vercel/analytics/astro";
+import XPixel from "~/components/XPixel.astro";
+import ConsentBanner from "~/components/ConsentBanner.astro";
 
 /**
  * Layout for legal/legal-adjacent pages — Privacy, Terms, etc.
@@ -57,6 +59,9 @@ const breadcrumbs = [{ name: frontmatter.title, href: Astro.url.pathname }];
     <link rel="manifest" href="/site.webmanifest" />
 
     <Analytics />
+
+    <!-- X reklāmu pikselis — ielādējas tikai pēc piekrišanas (ConsentBanner). -->
+    <XPixel />
   </head>
   <body>
     <Nav locale={locale} />
@@ -104,6 +109,7 @@ const breadcrumbs = [{ name: frontmatter.title, href: Astro.url.pathname }];
     </main>
 
     <Footer locale={locale} />
+    <ConsentBanner locale={locale} />
     <!-- Long-form typography (.legal-prose) lives in global.css — shared
          with the blog (BlogPost.astro). -->
   </body>

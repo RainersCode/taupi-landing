@@ -134,6 +134,12 @@ const iconPaths: Record<string, string> = {
             </a>
           </li>
         ))}
+        {/* Atver X pikseļa piekrišanas joslu vēlreiz (ConsentBanner.astro) — piekrišanu var atsaukt. */}
+        <li>
+          <button type="button" data-consent-open class="nav-link text-left">
+            {locale === "lv" ? "Sīkdatņu iestatījumi" : "Cookie settings"}
+          </button>
+        </li>
       </ul>
     </nav>
 

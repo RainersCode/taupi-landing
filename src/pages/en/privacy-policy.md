@@ -2,8 +2,8 @@
 layout: "~/layouts/Legal.astro"
 title: "Privacy Policy"
 description: "How Taupi collects, uses and protects your data — EU data storage, encryption, your GDPR rights and how to reach us with questions."
-updated: "2026-10-12"
-version: "2.3"
+updated: "2026-12-01"
+version: "2.4"
 locale: "en"
 ---
 
@@ -149,7 +149,13 @@ Taupi is not directed at children under 16 (EU) or 13 (United States). We do not
 
 ## 11. Cookies, tracking, analytics
 
-We do **not** use any third-party analytics service, ad network, tracking pixel, or cross-app identifier. The only usage data we process is the first-party events described in §2 (app opens and screen views), which stay in our own database and are never shared or sold. The app does not use cookies. iOS App Tracking Transparency is not applicable because we do not track you across other companies' apps or sites.
+**In the app** we do **not** use any third-party analytics service, ad network, tracking pixel, or cross-app identifier. The only usage data we process is the first-party events described in §2 (app opens and screen views), which stay in our own database and are never shared or sold. The app does not use cookies. iOS App Tracking Transparency is not applicable because we do not track you across other companies' apps or sites.
+
+**On the taupi.eu website:**
+
+- **Cookieless visit counting** (Vercel Web Analytics) — we see how many page views there are, but we don't identify any visitor and don't store cookies.
+- **X ads pixel — only with your consent.** If you choose "Accept" at the bottom of the site, we load the X (formerly Twitter) conversion pixel. It lets X and us see whether ads on X bring people to Taupi. The pixel may set cookies and send X information about your visit (for example the page visited, your browser and IP address); X processes this data under its own privacy policy. The legal basis is your consent (GDPR Article 6(1)(a)). If you choose "Decline" or make no choice, the pixel is not loaded.
+- You can withdraw consent at any time via "Cookie settings" in the site footer. After that the pixel is no longer loaded; cookies X has already set can be deleted in your browser settings.
 
 ## 12. Changes to this policy
 
