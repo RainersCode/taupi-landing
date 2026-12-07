@@ -8,6 +8,8 @@ showAuthor: true
 
 Taupi ir Latvijā radīta personīgo finanšu lietotne — kluss ikdienas pavadonis, kas palīdz saprast, kur aiziet tava nauda, un tērēt apzinātāk.
 
+Tā ir mobilā lietotne iPhone un Android, pieejama kopš 2026. gada septembra; App Store to atradīsi ar nosaukumu “Taupi Budget”. Tīmekļa versijas nav, un vienīgā oficiālā vietne ir taupi.eu. Taupi bankai nepieslēdzas un bankas izrakstus neimportē — tēriņus pievieno, skenējot čeku vai ierakstot ar roku.
+
 ## Kāpēc Taupi radās
 
 Gribēju paņemt hipotekāro kredītu mājas būvniecībai, bet vispirms vajadzēja nomaksāt auto patēriņa kredītu. Man bija vajadzīga viena atbilde, un pēc iespējas ātrāk: **cik šodien varu atļauties iztērēt, lai plāns turētos?**

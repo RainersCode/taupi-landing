@@ -13,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const t = getDict(locale);
 
-const items = [1, 2, 3, 4, 5].map((n) => ({
+const items = [1, 2, 3, 4, 5, 6].map((n) => ({
   q: t[`faq.q${n}`],
   a: t[`faq.a${n}`],
 }));

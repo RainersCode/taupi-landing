@@ -8,6 +8,8 @@ showAuthor: true
 
 Taupi is a personal finance app made in Latvia — a quiet everyday companion that helps you understand where your money goes and spend more deliberately.
 
+It is a mobile app for iPhone and Android, available since September 2026; on the App Store it is listed as “Taupi Budget”. There is no web version, and the only official website is taupi.eu. Taupi never connects to your bank and does not import bank statements — you add spending by scanning a receipt or typing it in.
+
 ## Why Taupi exists
 
 I wanted a mortgage to build a house, but first I had to clear a car loan. What I needed was one answer, and quickly: **how much can I spend today without breaking the plan?**
