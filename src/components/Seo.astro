@@ -41,7 +41,7 @@ const {
   schema = [],
 } = Astro.props;
 
-import { launch, socials, author } from "~/config";
+import { launch, socials, author, app } from "~/config";
 import { pairForPath } from "~/i18n/routes";
 
 const site = Astro.site ?? new URL("https://taupi.eu");
@@ -85,12 +85,14 @@ const graph: Record<string, unknown>[] = [
       addressLocality: "Valmiera",
       addressCountry: "LV",
     },
+    ...(author.name ? { founder: { "@id": authorId } } : {}),
     ...(socials.length ? { sameAs: socials.map((s) => s.href) } : {}),
   },
   {
     "@type": "WebSite",
     "@id": `${site.href}#website`,
     name: "Taupi",
+    alternateName: app.alternateName,
     url: site.href,
     inLanguage: ["lv", "en"],
     publisher: { "@id": orgId },
@@ -117,19 +119,31 @@ if (author.name) {
 // `downloadUrl` only appear once the app is actually live (src/config.ts),
 // since advertising a price for something undownloadable is a rich-result
 // violation.
+//
+// The description is the fixed one from src/config.ts, NOT this page's meta
+// description: the entity must read the same on every page. The store
+// listings double as `sameAs`, which is how Google ties this node to the
+// real App Store / Google Play apps rather than to a namesake.
+const storeUrls = [launch.appStoreUrl, launch.playStoreUrl].filter(Boolean);
 graph.push({
-  "@type": "SoftwareApplication",
+  "@type": "MobileApplication",
   "@id": `${site.href}#app`,
-  name: "Taupi",
-  description,
+  name: app.name,
+  alternateName: app.alternateName,
+  url: site.href,
+  image: new URL("/taupi-mark.png", site).href,
+  description: app.description[locale],
   operatingSystem: "iOS, Android",
   applicationCategory: "FinanceApplication",
   inLanguage: ["lv", "en"],
   publisher: { "@id": orgId },
+  ...(author.name ? { author: { "@id": authorId } } : {}),
   ...(launch.live
     ? {
+        datePublished: app.released,
         offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-        downloadUrl: [launch.appStoreUrl, launch.playStoreUrl].filter(Boolean),
+        downloadUrl: storeUrls,
+        sameAs: storeUrls,
       }
     : {}),
 });
