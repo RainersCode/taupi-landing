@@ -11,6 +11,29 @@ export const launch = {
 };
 
 /**
+ * The product entity, as emitted in the MobileApplication JSON-LD (Seo.astro).
+ *
+ * One fixed description for every page: the node used to borrow each page's
+ * meta description, so on a calculator page Google read "Taupi" as a
+ * calculator. A stable, specific description is also what tells Taupi apart
+ * from other products that share the name — it says what the app is (a mobile
+ * app with a daily budget and receipt scanning) and, by omission, what it is
+ * not (a web tool for bank statements).
+ *
+ * `alternateName` is the App Store listing name; Google Play lists plain
+ * "Taupi". `released` is the App Store release date.
+ */
+export const app = {
+  name: "Taupi",
+  alternateName: ["Taupi Budget"],
+  released: "2026-09-02",
+  description: {
+    lv: "Taupi (App Store — Taupi Budget) ir mobilā budžeta lietotne iPhone un Android. Katru rītu tā parāda, cik šodien vari droši tērēt, ņemot vērā algu, fiksētos maksājumus un mērķus. Tēriņus pievieno, skenējot čeku ar AI vai ierakstot ar roku — bankai lietotne nepieslēdzas. Radīta Latvijā.",
+    en: "Taupi (Taupi Budget on the App Store) is a mobile budgeting app for iPhone and Android. Every morning it shows how much you can safely spend today, based on your salary, fixed costs and goals. You add spending by scanning a receipt with AI or typing it in — the app never connects to your bank. Made in Latvia.",
+  },
+};
+
+/**
  * The human behind the financial content.
  *
  * Personal finance is a YMYL ("your money or your life") topic — Google
